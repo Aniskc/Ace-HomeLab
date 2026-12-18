@@ -1,0 +1,26 @@
+<!--
+  Wazuh manager - custom rule (Wazuh 4.14.6)
+  File on the manager: /var/ossec/etc/rules/local_rules.xml
+  Edited from the dashboard: menu > Server Management > Rules > local_rules.xml
+  Saved, then "Restart Manager" when the dashboard asked.
+
+  Rule 100002 builds on built-in rule 92004 ("Powershell process spawned
+  Windows command shell instance", Level 4). When the Sysmon command line
+  also contains "mimikatz", the alert is raised to Level 12.
+
+  This file shows only the custom rule. In the real file it sits inside the
+  existing <group name="local,..."> block, just above the closing </group>.
+-->
+
+<group name="local,">
+
+  <rule id="100002" level="12">
+    <if_sid>92004</if_sid>
+    <field name="win.eventdata.commandLine">mimikatz</field>
+    <description>CRITICAL THREAT: Credential Dumping Utility Mimikatz Detected on Endpoint</description>
+    <mitre>
+      <id>T1003.001</id>
+    </mitre>
+  </rule>
+
+</group>
