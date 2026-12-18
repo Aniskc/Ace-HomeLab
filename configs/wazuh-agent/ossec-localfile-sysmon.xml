@@ -1,0 +1,40 @@
+<!--
+  Wazuh agent (Windows) - log collection blocks
+  File: C:\Program Files (x86)\ossec-agent\ossec.conf
+  Applied on: ACE-DC01 and Ace-Workstation-01
+
+  The first four <localfile> blocks are the agent's defaults and were kept.
+  The last block was added so the agent also collects Sysmon events.
+  Edit the file in Notepad run as Administrator, then restart the agent:
+    Restart-Service -Name Wazuh
+-->
+
+  <localfile>
+    <location>Application</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <localfile>
+    <location>Security</location>
+    <log_format>eventchannel</log_format>
+    <query>Event/System[EventID != 5145 and EventID != 5156 and EventID != 5447 and
+      EventID != 4656 and EventID != 4658 and EventID != 4663 and EventID != 4660 and
+      EventID != 4670 and EventID != 4690 and EventID != 4703 and EventID != 4907 and
+      EventID != 5152 and EventID != 5157]</query>
+  </localfile>
+
+  <localfile>
+    <location>System</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <localfile>
+    <location>active-response\active-responses.log</location>
+    <log_format>syslog</log_format>
+  </localfile>
+
+  <!-- Added: Sysmon -->
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
