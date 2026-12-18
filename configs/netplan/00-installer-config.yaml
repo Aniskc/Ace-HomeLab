@@ -1,0 +1,38 @@
+# Ace-SIEM-Server (Ubuntu Server 24.04.4 LTS)
+# File: /etc/netplan/00-installer-config.yaml
+#
+# One virtual adapter (eth0) carries two addresses:
+#   10.0.0.100/24       lab address - Wazuh agents on ACE-DC01 and the
+#                       Windows 11 client send their logs here
+#   192.168.137.100/24  address on the host's Internet Connection Sharing
+#                       (ICS) network - used to download Wazuh and to open
+#                       the dashboard from the host PC
+#
+# Needs "Enable MAC address spoofing" turned on for this VM's network adapter
+# in Hyper-V (Settings > Network Adapter > Advanced Features), otherwise the
+# virtual switch drops the second address.
+#
+# After the Wazuh install, both default routes were deleted at runtime
+# (ip route del default ...) so the SIEM has no internet path.
+# See docs/05-wazuh-siem-server.md.
+#
+# Apply with: sudo chmod 600 /etc/netplan/00-installer-config.yaml
+#             sudo netplan apply
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    eth0:
+      dhcp4: false
+      addresses:
+        - 10.0.0.100/24
+        - 192.168.137.100/24
+      routes:
+        - to: default
+          via: 192.168.137.1
+          metric: 50
+      nameservers:
+        addresses:
+          - 192.168.137.1
+          - 8.8.8.8
