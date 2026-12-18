@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-label="Ace HomeLab network: three VMs on one internal Hyper-V switch" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="24" y="32" font-size="16" font-weight="600" fill="#111827">Ace HomeLab: all lab traffic stays on one internal switch</text>
+
+  <!-- host container -->
+  <rect x="24" y="48" width="712" height="398" rx="8" fill="none" stroke="#9ca3af" stroke-dasharray="4 4"/>
+  <text x="40" y="72" font-weight="600" fill="#4b5563">Windows host KOUZI running Hyper-V (i5-13500, 32 GB RAM)</text>
+
+  <!-- host adapter -->
+  <rect x="48" y="96" width="220" height="88" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+  <text x="60" y="120" font-weight="600" fill="#111827">Host adapter on the lab switch</text>
+  <text x="60" y="140" font-size="12" fill="#4b5563">10.0.0.1/24 (lab)</text>
+  <text x="60" y="156" font-size="12" fill="#4b5563">192.168.137.1/24 (ICS gateway)</text>
+  <text x="60" y="172" font-size="12" fill="#4b5563">dashboard: https://192.168.137.100</text>
+
+  <!-- host ethernet -->
+  <rect x="492" y="96" width="220" height="88" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+  <text x="504" y="120" font-weight="600" fill="#111827">Host Ethernet</text>
+  <text x="504" y="140" font-size="12" fill="#4b5563">home router to the internet</text>
+  <text x="504" y="156" font-size="12" fill="#4b5563">shared to the lab switch</text>
+  <text x="504" y="172" font-size="12" fill="#4b5563">with Internet Connection Sharing</text>
+
+  <path d="M492 140H268" fill="none" stroke="#6b7280" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="380" y="132" text-anchor="middle" font-size="12" fill="#4b5563">ICS (used only to install Wazuh)</text>
+
+  <!-- switch -->
+  <rect x="48" y="216" width="664" height="40" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.25"/>
+  <text x="380" y="241" text-anchor="middle" font-weight="600" fill="#111827">Ace-Homelab-Switch (Internal) · 10.0.0.0/24</text>
+  <path d="M158 184V216" stroke="#6b7280" stroke-width="1.25"/>
+
+  <!-- VM links -->
+  <path d="M148 256V296M380 256V296M612 256V296" stroke="#6b7280" stroke-width="1.25"/>
+
+  <!-- DC -->
+  <rect x="48" y="296" width="200" height="128" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+  <text x="60" y="320" font-weight="600" fill="#111827">ACE-DC01</text>
+  <text x="60" y="340" font-size="12" fill="#4b5563">Windows Server 2025</text>
+  <text x="60" y="356" font-size="12" fill="#4b5563">10.0.0.10, DNS 127.0.0.1</text>
+  <text x="60" y="372" font-size="12" fill="#4b5563">AD DS + DNS for ace.local</text>
+  <text x="60" y="388" font-size="12" fill="#4b5563">Wazuh agent + Sysmon</text>
+  <text x="60" y="404" font-size="12" fill="#4b5563">4 GB · 2–4 vCPU · 60 GB</text>
+
+  <!-- workstation -->
+  <rect x="280" y="296" width="200" height="128" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+  <text x="292" y="320" font-weight="600" fill="#111827">Ace-Workstation-01</text>
+  <text x="292" y="340" font-size="12" fill="#4b5563">Windows 11 Enterprise LTSC</text>
+  <text x="292" y="356" font-size="12" fill="#4b5563">10.0.0.50, DNS 10.0.0.10</text>
+  <text x="292" y="372" font-size="12" fill="#4b5563">Ace-Workstation-Policy GPO</text>
+  <text x="292" y="388" font-size="12" fill="#4b5563">Wazuh agent + Sysmon</text>
+  <text x="292" y="404" font-size="12" fill="#4b5563">4 GB · 2 vCPU · 60 GB</text>
+
+  <!-- SIEM -->
+  <rect x="512" y="296" width="200" height="128" rx="8" fill="#eaf1fb" stroke="#2563eb" stroke-width="2"/>
+  <text x="524" y="320" font-weight="600" fill="#111827">Ace-SIEM-Server</text>
+  <text x="524" y="340" font-size="12" fill="#1f2937">Ubuntu Server 24.04.4 LTS</text>
+  <text x="524" y="356" font-size="12" fill="#1f2937">eth0 10.0.0.100 (agents)</text>
+  <text x="524" y="372" font-size="12" fill="#1f2937">eth0 192.168.137.100 (ICS)</text>
+  <text x="524" y="388" font-size="12" fill="#1f2937">Wazuh 4.14.6 all-in-one</text>
+  <text x="524" y="404" font-size="12" fill="#1f2937">no default route after install</text>
+</svg>
